@@ -59,7 +59,17 @@ validatePostalCode("GBR", "SW1A 1AA");       // → true  (alpha-3 works too)
 validatePostalCodes("US", ["12345", "oops"]); // → [true, false]
 ```
 
-Works in **React, Next.js, Vue, Svelte, Angular, Node.js, Deno, Bun, and plain browser JS** — no framework assumptions.
+List the supported countries, for a country picker:
+
+```ts
+import { getAllCountries } from "postal-code-checker";
+
+getAllCountries(); // → [{ countryName: "Andorra", countryCode: "AD" }, … 249 entries]
+```
+
+It validates the **format** of a postal code, not whether the code or address actually exists.
+
+Works in **React, Next.js, Vue, Svelte, Angular, Node.js, Deno, Bun, and plain browser JS** — no framework assumptions. In Angular, Next.js and Vite it loads as native ESM: no CommonJS warning and no `process` polyfill.
 
 ---
 
@@ -260,6 +270,18 @@ getPostalLabel("DE"); // → "postal code"
 
 > **Subdivision coverage.** The upstream dataset publishes subdivision postal prefixes for **24 of 249 countries** — including the US, Canada, Brazil, India, Japan, Australia and Mexico, but **not** the UK, Germany, France or China. `inferSubdivision` returns `[]` for the rest; use `hasSubdivisionData()` to tell that apart from a validation failure. Subdivision data is tree-shaken out of the default import, so consumers who only validate pay nothing for it.
 
+### `requiresPostalCode(countryCode): boolean | null` — _new in 2.4_
+
+Whether a country requires a postal code in an address, for deciding whether to make the field mandatory, optional, or hide it. Generated from the libaddressinput `require` field. Returns `null` for an unknown country, the same case in which `getCountryByCode` returns `null`.
+
+```ts
+requiresPostalCode("US");  // → true
+requiresPostalCode("GBR"); // → true  (alpha-3 works too)
+requiresPostalCode("IE");  // → false (Eircode exists but is optional)
+requiresPostalCode("AE");  // → false (no postal code system)
+requiresPostalCode("ZZ");  // → null  (unknown country)
+```
+
 ### `getCountryByCode(countryCode): Country | null`
 
 Returns the full country record (patterns, example codes, name, 2-letter code) or `null` if unknown. Accepts alpha-2 or alpha-3. `postalCodePatterns` is a `string[]` — most countries have one entry, some (e.g. GB with BFPO) have several.
@@ -394,6 +416,9 @@ The `usePostalCodeValidation` name followed React's hook naming convention, whic
 
 ### ✅ Shipped
 
+- `requiresPostalCode()` — whether a country's addresses require a postal code, generated from upstream data _(2.4.0)_
+- JSDoc `@example` on every public export, shipped in the bundled `.d.ts` _(2.4.0)_
+- ES2020 build target — smaller bundle, no ES5 helpers _(2.4.0)_
 - `inferSubdivision()` + `getSubdivisions()` + `hasSubdivisionData()` + `isInSubdivision()` — resolve a postal code to its state/province from Google's `sub_zips` prefixes (24 countries) _(2.3.0)_
 - `getPostalLabel()` — the name a country uses for its postal code, for per-country form labels _(2.3.0)_
 - `exports` map + native `.mjs` ESM build; `NOTICE` data license corrected to CC-BY 4.0 _(2.2.0)_
