@@ -8,5 +8,9 @@ import { CountryCode } from "./CountryCode";
  * example, `"XK"` for Kosovo). The `(string & {})` intersection is a
  * well-known TypeScript pattern that widens the type to accept any string
  * while preserving autocomplete for the known union members.
+ *
+ * @example
+ * const a: AnyCountryCode = "US";  // autocompleted
+ * const b: AnyCountryCode = "XK";  // also accepted, for configure()-added countries
  */
 export type AnyCountryCode = CountryCode | (string & {});

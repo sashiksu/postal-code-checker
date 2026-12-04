@@ -3,9 +3,9 @@
  * validation (bad shape, missing fields, malformed regex patterns, etc.).
  *
  * Catch this specifically to distinguish user-config problems from other
- * runtime errors:
+ * runtime errors.
  *
- * ```ts
+ * @example
  * try {
  *   configure(userConfig);
  * } catch (err) {
@@ -15,7 +15,6 @@
  *     throw err;
  *   }
  * }
- * ```
  */
 export class ConfigurationError extends Error {
   constructor(message: string) {

@@ -8,7 +8,7 @@ export function WhatsNew() {
       <SectionHeading
         headingId="whats-new-heading"
         title="What's new"
-        subtitle="2.3.0 adds inferSubdivision() — resolve a postal code to its state or province — on top of configure(), format() and guessCountries() and the Google libaddressinput data pipeline."
+        subtitle="2.4.0 adds requiresPostalCode() — whether a country needs a postal code at all — on top of inferSubdivision(), configure(), format(), guessCountries() and the Google libaddressinput data pipeline."
       />
       <div className={styles.grid}>
         {WHATS_NEW.map((item) => (

@@ -1,6 +1,9 @@
 /**
  * A country subdivision (state, province, prefecture, …) that a postal code
  * can resolve to.
+ *
+ * @example
+ * inferSubdivision("US", "94103"); // [{ code: "CA", name: "California" }]
  */
 export type Subdivision = {
   /**

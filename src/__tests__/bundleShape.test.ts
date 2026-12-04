@@ -85,7 +85,7 @@ describe("bundle shape — subdivision data stays off the default path", () => {
 describe("subdivision data integrity", () => {
   it("covers exactly the countries upstream publishes sub_zips for", () => {
     expect(Object.keys(SUBDIVISIONS).sort()).toEqual(
-      "AD AM AR AU BR CA EG ES IN IT JP KR MX MY NI PH RU SV TH TR TW UA US UY".split(" "),
+      "AD AM AR AU BR CA ES IN IT JP KR MX MY NI PH RU SV TH TR TW UA US UY".split(" "),
     );
   });
 

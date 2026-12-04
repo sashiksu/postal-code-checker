@@ -2,6 +2,48 @@
 
 All notable changes to `postal-code-checker` are documented here. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.4.0]
+
+Adds `requiresPostalCode()`, refreshes the country data from upstream, and makes the package easier to read for editors and coding tools: every public export now carries a JSDoc example in the bundled types. No removals and no API changes to existing functions. **Read "Data" below if you validate Argentina, Paraguay or El Salvador**: upstream changed their formats, and some codes that passed in 2.3.0 now fail.
+
+### Added
+
+- **`requiresPostalCode(countryCode)`** — whether a country's addresses require a postal code, for deciding whether a form field is mandatory, optional or hidden. Generated from the libaddressinput `require` field. Returns `false` for a country with no postal code system and for one where the code exists but is optional (Ireland), and `null` for an unknown country, the same case in which `getCountryByCode` returns `null`. Countries added with `configure()` return `false`. Accepts alpha-2 and alpha-3.
+- **JSDoc `@example` on every public export**, kept in `dist/index.d.ts` and `dist/index.d.mts`, so editor hovers show a working call.
+- **Edge-case tests** for formats that are easy to get wrong: France, Portugal, the Netherlands, Belarus, Iran, Monaco, Argentina, Nicaragua, Israel (5 and 7 digits), Sweden and US ZIP+4.
+
+### Data
+
+Country data re-synced against upstream (snapshot `2026-12-03`). Upstream changed seven countries since `2026-07-17`; 179 countries now have a postal code system, 70 do not.
+
+| Country | 2.3.0 | 2.4.0 | Effect |
+| --- | --- | --- | --- |
+| Argentina (AR) | 4 digits with an optional province letter and an optional 3-letter suffix | Full CPA only (`C1070AAM`) | **Stricter**: partial forms such as `1070`, `C1070` and `1070AAM` now fail |
+| Paraguay (PY) | 4 digits | 6 digits | **Changed**: 4-digit codes now fail |
+| El Salvador (SV) | `CP 1101` | `1101` | **Changed**: the `CP ` prefix now fails |
+| Egypt (EG) | 5 digits | 5 or 7 digits | Wider; subdivision data for Egypt removed upstream |
+| Kazakhstan (KZ) | 6 digits | 6 digits, or the new alphanumeric format (`Z00Y5M3`) | Wider |
+| Nigeria (NG) | 6 digits | 6 digits, or the new alphanumeric format (`FC 02 A09 DB 09`) | Wider |
+| Trinidad and Tobago (TT) | No postal code system | 6 digits | Now validated |
+
+If you need the 2.3.0 behavior for one of these countries while you migrate, register the old pattern with `configure()`.
+
+Subdivision coverage drops from 24 to 23 countries (Egypt).
+
+### Changed
+
+- **Build target raised to ES2019** (from the TypeScript default, ES5). The bundle uses native classes and no longer carries the `__extends` / `_super` / `var _this` helpers. Full ESM bundle, minified and gzipped: **21,323 B → 20,928 B**. ES2019 rather than ES2020 keeps optional chaining (`?.`) and `??` out of the output, so bundlers that cannot parse them, such as webpack 4, still build.
+- **`package.json` description** now matches the README headline, and the keywords add `angular`, `nextjs`, `vite` and `esm`.
+
+### Data pipeline
+
+- The sync script emits a fifth generated asset, `src/assets/postalRequired.ts`, from the upstream `require` field. It is gated by the same release-time `sync:check` drift check as the rest of the data.
+
+### Documentation
+
+- README: a `getAllCountries()` example in the quick start, a note that validation checks a code's format rather than whether it exists, and a note that the package loads as native ESM in Angular, Next.js and Vite.
+- The demo site now serves `llms.txt` (a one-line-per-export index) and `llms-full.txt` (the full API reference).
+
 ## [2.3.0]
 
 Adds subdivision awareness, built from data Google's `libaddressinput` has always returned and this package previously discarded. Backward-compatible with 2.2.0; no migration needed. The subdivision dataset is tree-shaken out of the default import, so consumers who only validate pay nothing for it.

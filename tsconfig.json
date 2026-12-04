@@ -1,6 +1,7 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
+    "target": "ES2019",
     "declaration": true,
     "declarationDir": "./dist",
     "emitDeclarationOnly": true,
