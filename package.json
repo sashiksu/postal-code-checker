@@ -1,6 +1,6 @@
 {
   "name": "postal-code-checker",
-  "version": "2.3.0",
+  "version": "2.4.0",
   "description": "Validate postal codes and ZIP codes for 249 countries. TypeScript-first, zero dependencies, data generated from Google's libaddressinput.",
   "author": "Sashika Suraweera",
   "license": "MIT",
