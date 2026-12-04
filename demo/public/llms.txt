@@ -1,0 +1,45 @@
+# postal-code-checker
+
+> Validate postal codes and ZIP codes for 249 countries. TypeScript-first, zero dependencies, data generated from Google's libaddressinput. Ships ESM and CommonJS with bundled types; runs in browsers, Node.js 18+, Deno and Bun.
+
+It checks the format of a postal code, not whether the code or address exists. Country codes are ISO 3166-1 alpha-2 ("US") or alpha-3 ("USA"), case-insensitive. Input is trimmed and uppercased before matching.
+
+Install: `npm install postal-code-checker`
+
+```ts
+import { validatePostalCode } from "postal-code-checker";
+validatePostalCode("US", "90210"); // true
+```
+
+## API
+
+- `validatePostalCode(countryCode, postalCode): boolean` — whether a code matches the country's format.
+- `validatePostalCodes(countryCode, postalCodes): boolean[]` — batch form, index-aligned to the input.
+- `format(countryCode, postalCode): string | null` — canonical form (trimmed, uppercased) of a valid code, or null.
+- `guessCountries(postalCode): CountryOption[]` — every country whose format accepts the code, sorted by name.
+- `requiresPostalCode(countryCode): boolean | null` — whether the country's addresses require a postal code; null for an unknown country.
+- `getPostalLabel(countryCode): string` — what the country calls its postal code ("ZIP code", "PIN code", "Eircode", default "postal code").
+- `inferSubdivision(countryCode, postalCode): Subdivision[]` — the state or province a valid code belongs to (24 countries have data).
+- `getSubdivisions(countryCode): Subdivision[]` — every subdivision with postal data for a country.
+- `hasSubdivisionData(countryCode): boolean` — whether subdivision data exists for a country.
+- `isInSubdivision(countryCode, postalCode, subdivision): boolean` — whether a code is valid and belongs to a given subdivision.
+- `getCountryByCode(countryCode): Country | null` — the full country record, or null if unknown.
+- `getAllCountries(): CountryOption[]` — `{ countryName, countryCode }` for all 249 countries.
+- `configure(config): void` — add countries or replace bundled ones at runtime; every function honors it.
+- `resetConfig(): void` — restore the bundled data.
+- `ConfigurationError` — thrown by `configure()` on invalid input.
+- `COUNTRIES` — the raw bundled dataset, keyed by alpha-2 code.
+- `usePostalCodeValidation()` — deprecated since 1.1.0; use `validatePostalCode`.
+
+## Docs
+
+- [Full API reference](https://sashiksu.github.io/postal-code-checker/llms-full.txt): every export with signature, behavior and examples
+- [README](https://github.com/sashiksu/postal-code-checker#readme): overview, use cases, types
+- [Configuration guide](https://github.com/sashiksu/postal-code-checker/blob/master/docs/CONFIGURATION.md): `configure()` in depth
+- [Changelog](https://github.com/sashiksu/postal-code-checker/blob/master/CHANGELOG.md)
+
+## Optional
+
+- [npm package](https://www.npmjs.com/package/postal-code-checker)
+- [Live demo](https://sashiksu.github.io/postal-code-checker/)
+- [Source](https://github.com/sashiksu/postal-code-checker)

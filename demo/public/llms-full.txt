@@ -1,0 +1,245 @@
+# postal-code-checker — full API reference
+
+> Validate postal codes and ZIP codes for 249 countries. TypeScript-first, zero dependencies, data generated from Google's libaddressinput. Ships ESM and CommonJS with bundled types; runs in browsers, Node.js 18+, Deno and Bun.
+
+Install: `npm install postal-code-checker`
+
+```ts
+import { validatePostalCode } from "postal-code-checker";      // ESM
+const { validatePostalCode } = require("postal-code-checker");  // CommonJS
+```
+
+## Ground rules
+
+- It validates the format of a postal code, not whether the code or address exists.
+- Country codes are ISO 3166-1 alpha-2 ("US") or alpha-3 ("USA"), case-insensitive. Codes added with `configure()` work too.
+- Postal codes are trimmed and uppercased before matching: "k1a 0t6" and " K1A 0T6 " are the same input.
+- A country with no postal code system (for example AE, Zimbabwe) rejects every input. An unknown country code also rejects every input; nothing throws.
+- Data is regenerated from libaddressinput for each release, and a release cannot ship if the bundled data has drifted from upstream.
+- In Angular, Next.js and Vite the package loads as native ESM: no CommonJS warning and no `process` polyfill.
+
+## Validation
+
+### validatePostalCode(countryCode: AnyCountryCode, postalCode: string): boolean
+
+Whether the postal code matches the country's format.
+
+```ts
+validatePostalCode("US", "90210");     // true
+validatePostalCode("CA", "k1a 0t6");   // true  (case and whitespace tolerant)
+validatePostalCode("GBR", "SW1A 1AA"); // true  (alpha-3)
+validatePostalCode("AE", "12345");     // false (no postal code system)
+validatePostalCode("ZZ", "12345");     // false (unknown country)
+```
+
+### validatePostalCodes(countryCode: AnyCountryCode, postalCodes: string[]): boolean[]
+
+Validates many codes against one country. The result is index-aligned to the input. For CSV imports and bulk uploads.
+
+```ts
+validatePostalCodes("US", ["12345", "oops"]); // [true, false]
+```
+
+### format(countryCode: AnyCountryCode, postalCode: string): string | null
+
+The canonical form (trimmed, uppercased) of a valid code, ready to store. `null` when the code is invalid or the country has no postal code system.
+
+```ts
+format("CA", "k1a 0t6");  // "K1A 0T6"
+format("US", "  12345 "); // "12345"
+format("US", "ABC12");    // null
+```
+
+### guessCountries(postalCode: string): CountryOption[]
+
+Every country whose format accepts the code, sorted by country name. Countries with no postal code system are excluded.
+
+```ts
+guessCountries("K1A 0T6"); // [{ countryName: "Canada", countryCode: "CA" }]
+guessCountries("12345");   // [{ countryName: "Algeria", countryCode: "DZ" }, { countryName: "Bhutan", countryCode: "BT" }, …]
+```
+
+## Form helpers
+
+### requiresPostalCode(countryCode: AnyCountryCode): boolean | null
+
+Whether the country's addresses require a postal code — for making the field mandatory, optional, or hiding it. Generated from the libaddressinput `require` field. `null` for an unknown country (the same case in which `getCountryByCode` returns `null`). Countries added with `configure()` return `false`.
+
+```ts
+requiresPostalCode("US");  // true
+requiresPostalCode("GBR"); // true
+requiresPostalCode("IE");  // false (Eircode exists but is optional)
+requiresPostalCode("AE");  // false (no postal code system)
+requiresPostalCode("ZZ");  // null  (unknown country)
+```
+
+### getPostalLabel(countryCode: AnyCountryCode): string
+
+What the country calls its postal code, for labelling the form field. Defaults to "postal code", including for unknown countries.
+
+```ts
+getPostalLabel("US"); // "ZIP code"
+getPostalLabel("IN"); // "PIN code"
+getPostalLabel("IE"); // "Eircode"
+getPostalLabel("DE"); // "postal code"
+```
+
+## Subdivisions (states, provinces)
+
+Upstream publishes subdivision postal prefixes for 24 of the 249 countries, including the US, Canada, Brazil, India, Japan, Australia and Mexico, but not the UK, Germany, France or China. `Subdivision` is `{ code: string; name: string }`, where `code` is the ISO 3166-2 code without the country prefix ("CA", not "US-CA"). Subdivision data is only bundled if you import one of these four functions.
+
+### inferSubdivision(countryCode: AnyCountryCode, postalCode: string): Subdivision[]
+
+The subdivisions a valid postal code belongs to, sorted by code. Usually one; some codes belong to more than one. `[]` for an invalid code or a country with no data.
+
+```ts
+inferSubdivision("US", "90210");   // [{ code: "CA", name: "California" }]
+inferSubdivision("CA", "K1A 0T6"); // [{ code: "ON", name: "Ontario" }, { code: "QC", name: "Quebec" }]
+inferSubdivision("US", "999999");  // [] (not a valid US ZIP)
+```
+
+### getSubdivisions(countryCode: AnyCountryCode): Subdivision[]
+
+Every subdivision with postal data for the country, sorted by code. `[]` when there is none.
+
+```ts
+getSubdivisions("US").length; // 62
+```
+
+### hasSubdivisionData(countryCode: AnyCountryCode): boolean
+
+Whether subdivision data exists. Tells "no data for this country" apart from "the code matched nothing".
+
+```ts
+hasSubdivisionData("US"); // true
+hasSubdivisionData("GB"); // false
+```
+
+### isInSubdivision(countryCode: AnyCountryCode, postalCode: string, subdivision: string): boolean
+
+Whether the code is valid and belongs to the given subdivision (unprefixed ISO 3166-2 code).
+
+```ts
+isInSubdivision("US", "90210", "CA"); // true
+isInSubdivision("US", "90210", "NY"); // false
+```
+
+## Country data
+
+### getCountryByCode(countryCode: AnyCountryCode): Country | null
+
+The full record for a country, or `null` if unknown.
+
+```ts
+getCountryByCode("USA");
+// {
+//   postalCodePatterns: ["/^(?:(\\d{5})(?:[ \\-](\\d{4}))?)$/"],
+//   examplePostalCodes: ["95014", "22162-1010"],
+//   isGenericRegex: false,
+//   countryName: "United States",
+//   countryCode: "US"
+// }
+```
+
+`postalCodePatterns` holds regex source strings wrapped in slashes. An empty array means the country has no postal code system.
+
+### getAllCountries(): CountryOption[]
+
+`{ countryName, countryCode }` for all 249 countries, sorted by country code.
+
+```ts
+getAllCountries(); // [{ countryName: "Andorra", countryCode: "AD" }, …]
+```
+
+### COUNTRIES
+
+The raw bundled dataset, keyed by alpha-2 code. Read-only; use `configure()` to change what the functions see.
+
+```ts
+COUNTRIES.DE; // { patterns: ["/^(?:\\d{5})$/"], example: ["26133", "53225"], isGenericRegex: false, country: "Germany" }
+```
+
+## Runtime configuration
+
+### configure(config: PostalCodeConfig): void
+
+Adds countries or replaces bundled ones. Call once at app start. Every function above honors it immediately. Each entry replaces the whole bundled entry for that code (no field-by-field merge). It is a module-level setting, not per request.
+
+```ts
+configure({
+  countries: {
+    XK: {
+      patterns: ["/^(?:[1-7]\\d{4})$/"], // regex source wrapped in slashes
+      example: ["10000", "20000"],
+      country: "Kosovo",
+      alpha3: "XKX",                      // optional
+    },
+  },
+});
+
+validatePostalCode("XK", "10000");  // true
+validatePostalCode("XKX", "10000"); // true
+```
+
+### resetConfig(): void
+
+Restores the bundled data. Use it in test teardown.
+
+```ts
+afterEach(() => resetConfig());
+```
+
+### ConfigurationError
+
+Thrown by `configure()` when the config is invalid. The message names the offending field.
+
+```ts
+try {
+  configure({ countries: { XK: { patterns: ["/[/"], example: [], country: "Kosovo" } } });
+} catch (err) {
+  err instanceof ConfigurationError; // true
+  err.message; // "countries.XK.patterns[0]" is not a valid regex: /[/
+}
+```
+
+### usePostalCodeValidation()
+
+Deprecated since 1.1.0, to be removed in 3.0. Returns `{ validatePostalCode }`. Import `validatePostalCode` directly instead.
+
+## Types
+
+```ts
+type CountryCode = "AD" | "AE" | … ;            // every bundled alpha-2 code
+type AnyCountryCode = CountryCode | (string & {}); // also accepts configure()-added codes
+
+type CountryOption = { countryName: string; countryCode: string };
+
+type Country = {
+  postalCodePatterns: string[];
+  examplePostalCodes: string[];
+  isGenericRegex: boolean;
+  countryName: string;
+  countryCode: AnyCountryCode;
+};
+
+type Subdivision = { code: string; name: string };
+
+type PostalCodeConfig = {
+  countries: {
+    [countryCode: string]: {
+      patterns: string[];
+      example: string[];
+      country: string;
+      alpha3?: string;
+    };
+  };
+};
+```
+
+## Links
+
+- README: https://github.com/sashiksu/postal-code-checker#readme
+- Configuration guide: https://github.com/sashiksu/postal-code-checker/blob/master/docs/CONFIGURATION.md
+- Changelog: https://github.com/sashiksu/postal-code-checker/blob/master/CHANGELOG.md
+- npm: https://www.npmjs.com/package/postal-code-checker
+- Live demo: https://sashiksu.github.io/postal-code-checker/
