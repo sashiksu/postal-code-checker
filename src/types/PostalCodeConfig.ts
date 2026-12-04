@@ -3,6 +3,14 @@
  *
  * Mirrors the internal country record but omits the internal `isGenericRegex`
  * flag — user-supplied entries are never treated as generic fallback.
+ *
+ * @example
+ * const kosovo: CountryConfigEntry = {
+ *   patterns: ["/^(?:[1-7]\\d{4})$/"],
+ *   example: ["10000"],
+ *   country: "Kosovo",
+ *   alpha3: "XKX",
+ * };
  */
 export type CountryConfigEntry = {
   /**

@@ -5,13 +5,12 @@ import { validatePostalCode } from "./validatePostalCode";
 /**
  * @deprecated Since 1.1.0. Import `validatePostalCode` directly instead.
  *
- * ```ts
+ * @example
  * // Old (still works, but deprecated):
  * const { validatePostalCode } = usePostalCodeValidation();
  *
  * // New (preferred):
  * import { validatePostalCode } from "postal-code-checker";
- * ```
  *
  * Kept functional in 2.x; scheduled for removal in 3.0.
  *

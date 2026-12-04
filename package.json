@@ -1,7 +1,7 @@
 {
   "name": "postal-code-checker",
   "version": "2.3.0",
-  "description": "A package for validating postal codes from various countries.",
+  "description": "Validate postal codes and ZIP codes for 249 countries. TypeScript-first, zero dependencies, data generated from Google's libaddressinput.",
   "author": "Sashika Suraweera",
   "license": "MIT",
   "main": "./dist/index.cjs.js",
@@ -63,7 +63,11 @@
     "form",
     "batch-validation",
     "react",
-    "checkout"
+    "checkout",
+    "angular",
+    "nextjs",
+    "vite",
+    "esm"
   ],
   "repository": {
     "type": "git",

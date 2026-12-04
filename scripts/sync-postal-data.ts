@@ -252,6 +252,14 @@ function serialize(results: SyncResult[], snapshotDate: string): string {
 
 import { PostalCodeData } from "../types/PostalCodeData";
 
+/**
+ * The bundled country dataset, keyed by ISO 3166-1 alpha-2 code. Read-only
+ * reference data; to change it at runtime use \`configure()\`.
+ *
+ * @example
+ * COUNTRIES.DE.patterns; // ["/^(?:\\\\d{5})$/"]
+ * COUNTRIES.DE.country;  // "Germany"
+ */
 export const COUNTRIES: PostalCodeData = {
 ${body}
 };

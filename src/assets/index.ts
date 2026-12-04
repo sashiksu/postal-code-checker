@@ -5,6 +5,14 @@
 
 import { PostalCodeData } from "../types/PostalCodeData";
 
+/**
+ * The bundled country dataset, keyed by ISO 3166-1 alpha-2 code. Read-only
+ * reference data; to change it at runtime use `configure()`.
+ *
+ * @example
+ * COUNTRIES.DE.patterns; // ["/^(?:\\d{5})$/"]
+ * COUNTRIES.DE.country;  // "Germany"
+ */
 export const COUNTRIES: PostalCodeData = {
   AD: { patterns: ["/^(?:AD[1-7]0\\d)$/"], example: ["AD100", "AD501", "AD700"], isGenericRegex: false, country: "Andorra" },
   AE: { patterns: [], example: [], isGenericRegex: false, country: "United Arab Emirates" },

@@ -13,6 +13,12 @@ import { resetActiveData } from "./activeData";
  *   so stale overrides don't accumulate.
  *
  * Calling `resetConfig()` without a prior `configure()` is a no-op.
+ *
+ * @example
+ * configure({ countries: { XK: { patterns: ["/^\\d{5}$/"], example: ["10000"], country: "Kosovo" } } });
+ * validatePostalCode("XK", "10000"); // true
+ * resetConfig();
+ * validatePostalCode("XK", "10000"); // false — back to the bundled data
  */
 export const resetConfig = (): void => {
   resetActiveData();
