@@ -19,7 +19,7 @@ validatePostalCode("US", "90210"); // true
 - `guessCountries(postalCode): CountryOption[]` — every country whose format accepts the code, sorted by name.
 - `requiresPostalCode(countryCode): boolean | null` — whether the country's addresses require a postal code; null for an unknown country.
 - `getPostalLabel(countryCode): string` — what the country calls its postal code ("ZIP code", "PIN code", "Eircode", default "postal code").
-- `inferSubdivision(countryCode, postalCode): Subdivision[]` — the state or province a valid code belongs to (24 countries have data).
+- `inferSubdivision(countryCode, postalCode): Subdivision[]` — the state or province a valid code belongs to (23 countries have data).
 - `getSubdivisions(countryCode): Subdivision[]` — every subdivision with postal data for a country.
 - `hasSubdivisionData(countryCode): boolean` — whether subdivision data exists for a country.
 - `isInSubdivision(countryCode, postalCode, subdivision): boolean` — whether a code is valid and belongs to a given subdivision.

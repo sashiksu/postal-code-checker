@@ -268,7 +268,7 @@ getPostalLabel("IE"); // → "Eircode"
 getPostalLabel("DE"); // → "postal code"
 ```
 
-> **Subdivision coverage.** The upstream dataset publishes subdivision postal prefixes for **24 of 249 countries** — including the US, Canada, Brazil, India, Japan, Australia and Mexico, but **not** the UK, Germany, France or China. `inferSubdivision` returns `[]` for the rest; use `hasSubdivisionData()` to tell that apart from a validation failure. Subdivision data is tree-shaken out of the default import, so consumers who only validate pay nothing for it.
+> **Subdivision coverage.** The upstream dataset publishes subdivision postal prefixes for **23 of 249 countries** — including the US, Canada, Brazil, India, Japan, Australia and Mexico, but **not** the UK, Germany, France or China. `inferSubdivision` returns `[]` for the rest; use `hasSubdivisionData()` to tell that apart from a validation failure. Subdivision data is tree-shaken out of the default import, so consumers who only validate pay nothing for it.
 
 ### `requiresPostalCode(countryCode): boolean | null` — _new in 2.4_
 

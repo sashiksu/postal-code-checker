@@ -86,7 +86,7 @@ getPostalLabel("DE"); // "postal code"
 
 ## Subdivisions (states, provinces)
 
-Upstream publishes subdivision postal prefixes for 24 of the 249 countries, including the US, Canada, Brazil, India, Japan, Australia and Mexico, but not the UK, Germany, France or China. `Subdivision` is `{ code: string; name: string }`, where `code` is the ISO 3166-2 code without the country prefix ("CA", not "US-CA"). Subdivision data is only bundled if you import one of these four functions.
+Upstream publishes subdivision postal prefixes for 23 of the 249 countries, including the US, Canada, Brazil, India, Japan, Australia and Mexico, but not the UK, Germany, France or China. `Subdivision` is `{ code: string; name: string }`, where `code` is the ISO 3166-2 code without the country prefix ("CA", not "US-CA"). Subdivision data is only bundled if you import one of these four functions.
 
 ### inferSubdivision(countryCode: AnyCountryCode, postalCode: string): Subdivision[]
 

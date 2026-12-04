@@ -9,10 +9,16 @@ export type Feature = {
 
 export const WHATS_NEW: readonly Feature[] = [
   {
+    icon: "*",
+    title: "requiresPostalCode()",
+    description:
+      "Know whether to make the postal code field mandatory, optional or hidden: true for the US, false for Ireland (Eircode is optional) and for countries with no postal system. Generated from upstream data.",
+  },
+  {
     icon: "◇",
     title: "inferSubdivision()",
     description:
-      "Resolve a postal code to its state or province — 90210 → California, offline. Always an array (K1A 0T6 is both Ontario and Quebec), and empty for the 225 of 249 countries with no upstream subdivision data.",
+      "Resolve a postal code to its state or province — 90210 → California, offline. Always an array (K1A 0T6 is both Ontario and Quebec), and empty for the 226 of 249 countries with no upstream subdivision data.",
   },
   {
     icon: "⚙",

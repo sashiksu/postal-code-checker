@@ -16,7 +16,7 @@ const resolveAlpha2 = (countryCode: AnyCountryCode): string | null =>
 /**
  * Whether the bundled dataset carries subdivision data for a country.
  *
- * Upstream publishes subdivision postal prefixes for only 24 of 249 countries
+ * Upstream publishes subdivision postal prefixes for only 23 of 249 countries
  * — `GB`, `DE`, `FR` and `CN` are among those it does not. Use this to tell
  * "no subdivision data exists here" apart from "nothing matched", both of
  * which make `inferSubdivision` return `[]`.

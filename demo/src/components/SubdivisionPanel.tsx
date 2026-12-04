@@ -68,7 +68,7 @@ export function SubdivisionPanel() {
           <div className={styles.empty}>
             The upstream dataset publishes no subdivision data for {countryName}.{" "}
             <code>inferSubdivision</code> returns <code>[]</code> here — a data limit, not a
-            validation failure. 24 of 249 countries carry this data.
+            validation failure. 23 of 249 countries carry this data.
           </div>
         ) : matches.length === 0 ? (
           <div className={styles.empty}>
