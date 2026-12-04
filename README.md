@@ -446,7 +446,7 @@ The `usePostalCodeValidation` name followed React's hook naming convention, whic
 
 Postal code patterns, country names, example codes, and subdivision prefixes come from Google's [`libaddressinput`](https://github.com/google/libaddressinput) project, fetched from `https://chromium-i18n.appspot.com/ssl-aggregate-address/data/<CC>`. The same dataset powers address forms in Chromium, Android, and Google Pay. `libaddressinput` licenses its source code under Apache-2.0 and its **data under CC-BY 4.0**; only the data is used here, so CC-BY 4.0 applies.
 
-`scripts/sync-postal-data.ts` regenerates `src/assets/index.ts` from upstream; `npm run sync:check` runs in CI and in `prepublishOnly` to block releases whose on-disk data has drifted from the script's output.
+`scripts/sync-postal-data.ts` regenerates `src/assets/index.ts` from upstream; `npm run sync:check` runs in the release check and blocks any release whose on-disk data has drifted from the script's output.
 
 See [`NOTICE`](./NOTICE) for the upstream CC-BY 4.0 data attribution.
 

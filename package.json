@@ -45,8 +45,9 @@
     "gen:social-preview": "ts-node -P tsconfig.cjs.json scripts/gen-social-preview.ts",
     "prepare": "npm run build",
     "prepublishOnly": "npm test",
-    "release": "npm run prettier && npm test && npm run sync:check && npm run build && npm publish --access public",
-    "release:next": "npm run prettier && npm test && npm run build && npm publish --access public --tag next"
+    "release:check": "npm whoami && npm run prettier && git diff --quiet -- src && npm test && npm run sync:check && npm run build && npm pack --dry-run",
+    "release": "npm run release:check && echo 'All checks passed. Publish with: npm publish --access public --ignore-scripts --otp=<code>'",
+    "release:next": "npm run release:check && echo 'All checks passed. Publish with: npm publish --access public --ignore-scripts --tag next --otp=<code>'"
   },
   "keywords": [
     "postal-code",
