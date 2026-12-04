@@ -48,7 +48,7 @@ git diff src/assets/index.ts
 npm test             # the countryMatrix snapshot catches regressions
 ```
 
-`npm run sync:check` runs in `prepublishOnly` and blocks releases where the on-disk data has drifted from what the script would produce. Don't skip it.
+`npm run sync:check` runs in `npm run release` and blocks releases where the on-disk data has drifted from what the script would produce. Don't skip it.
 
 ## Running the demo locally
 
