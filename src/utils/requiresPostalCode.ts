@@ -10,7 +10,8 @@ import { getCountryByCode } from "./getCountryByCode";
  * Generated from the `require` field of Google's libaddressinput data. A
  * country with no postal code system returns `false`, and so does a country
  * whose code exists but is optional (Ireland). Countries added through
- * `configure()` return `false`: upstream has no record for them.
+ * `configure()` return `false`: upstream has no record for them. A country
+ * that `configure()` gives empty `patterns` also returns `false`.
  *
  * Accepts alpha-2 and alpha-3 codes, case-insensitively.
  *
@@ -26,7 +27,10 @@ import { getCountryByCode } from "./getCountryByCode";
  * requiresPostalCode("ZZ");  // null  — unknown country
  */
 export const requiresPostalCode = (countryCode: AnyCountryCode): boolean | null => {
-  const alpha2 = getCountryByCode(countryCode)?.countryCode;
-  if (!alpha2) return null;
-  return POSTAL_CODE_REQUIRED.includes(alpha2);
+  const country = getCountryByCode(countryCode);
+  if (!country) return null;
+  // A configure() override can remove a country's postal code system; never
+  // mark the field required when no code can ever validate.
+  if (country.postalCodePatterns.length === 0) return false;
+  return POSTAL_CODE_REQUIRED.includes(country.countryCode);
 };

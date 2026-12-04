@@ -40,6 +40,11 @@ describe("requiresPostalCode", () => {
     configure({ countries: { XK: { patterns: ["/^\\d{5}$/"], example: ["10000"], country: "Kosovo" } } });
     expect(requiresPostalCode("XK")).toBe(false);
   });
+
+  it("returns false when configure() removes a country's postal code system", () => {
+    configure({ countries: { US: { patterns: [], example: [], country: "United States" } } });
+    expect(requiresPostalCode("US")).toBe(false);
+  });
 });
 
 describe("POSTAL_CODE_REQUIRED data", () => {
