@@ -49,10 +49,9 @@
     "release:next": "npm run prettier && npm test && npm run build && npm publish --access public --tag next"
   },
   "keywords": [
-    "postcode",
     "postal-code",
+    "postcode",
     "zipcode",
-    "zip",
     "validation",
     "validator",
     "address",
@@ -60,10 +59,7 @@
     "iso-3166",
     "typescript",
     "zero-dependencies",
-    "form",
-    "batch-validation",
     "react",
-    "checkout",
     "angular",
     "nextjs",
     "vite",
