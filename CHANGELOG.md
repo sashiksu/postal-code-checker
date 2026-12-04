@@ -18,7 +18,7 @@ Country data re-synced against upstream (snapshot `2026-12-03`). Upstream change
 
 | Country | 2.3.0 | 2.4.0 | Effect |
 | --- | --- | --- | --- |
-| Argentina (AR) | 4 digits, or the full CPA (`C1070AAM`) | Full CPA only | **Stricter**: bare 4-digit codes such as `1070` now fail |
+| Argentina (AR) | 4 digits with an optional province letter and an optional 3-letter suffix | Full CPA only (`C1070AAM`) | **Stricter**: partial forms such as `1070`, `C1070` and `1070AAM` now fail |
 | Paraguay (PY) | 4 digits | 6 digits | **Changed**: 4-digit codes now fail |
 | El Salvador (SV) | `CP 1101` | `1101` | **Changed**: the `CP ` prefix now fails |
 | Egypt (EG) | 5 digits | 5 or 7 digits | Wider; subdivision data for Egypt removed upstream |
@@ -32,7 +32,7 @@ Subdivision coverage drops from 24 to 23 countries (Egypt).
 
 ### Changed
 
-- **Build target raised to ES2020** (from the TypeScript default, ES3). The bundle no longer carries the `__extends` / `_super` / `var _this` helpers. Full ESM bundle, minified and gzipped: **21,323 B → 20,830 B**. ES2020 is supported by Node.js 18+ and every current browser.
+- **Build target raised to ES2019** (from the TypeScript default, ES5). The bundle uses native classes and no longer carries the `__extends` / `_super` / `var _this` helpers. Full ESM bundle, minified and gzipped: **21,323 B → 20,928 B**. ES2019 rather than ES2020 keeps optional chaining (`?.`) and `??` out of the output, so bundlers that cannot parse them, such as webpack 4, still build.
 - **`package.json` description** now matches the README headline, and the keywords add `angular`, `nextjs`, `vite` and `esm`.
 
 ### Data pipeline
